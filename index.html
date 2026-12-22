@@ -309,6 +309,21 @@ html.has-cursor .cur{display:block}
 .vfeat em{display:block;font:italic 400 22px/1.2 var(--fs);color:rgba(243,234,214,.85);margin:8px 0 12px}
 .vfeat p{margin:0;color:rgba(243,234,214,.8);max-width:40ch}
 .new-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--lime);color:var(--ink);font:800 11px var(--fb);vertical-align:middle}
+.cstrip-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:16vh 0 28px}
+.cstrip-head h3{font:400 clamp(40px,5vw,72px)/.9 var(--fd);margin:0;text-transform:uppercase}
+.cstrip-head p{margin:0;max-width:40ch;color:rgba(243,234,214,.8)}
+.cstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ccard{cursor:pointer}
+.cphone{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 3px #1d1a16,0 30px 50px -25px rgba(0,0,0,.8);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.ccard:hover .cphone{transform:translateY(-8px);box-shadow:0 0 0 3px var(--lime),0 40px 60px -25px rgba(227,167,47,.35)}
+.cphone .shot{position:absolute;inset:0}
+.ccard .vm{margin-top:14px}
+.ccard .vm small{display:flex;justify-content:space-between;font-weight:800;font-size:12px;color:var(--lime)}
+.ccard .vm b{display:block;font:400 24px/1 var(--fd);text-transform:uppercase;margin-top:6px}
+.ccard .vm em{font:italic 400 18px/1.2 var(--fs);color:rgba(243,234,214,.8)}
+.vfeat.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);margin-top:8px}
+.vfeat.rev .vwide{order:2}
+@media(max-width:900px){.cstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.ccard{flex:0 0 74%;scroll-snap-align:start}.vfeat.rev{grid-template-columns:minmax(0,1fr)}.vfeat.rev .vwide{order:0}}
 .fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
 .fm video.on{opacity:1}
 @media(max-width:900px){.vfeat{grid-template-columns:minmax(0,1fr);gap:16px}}
@@ -539,6 +554,8 @@ footer button{font-weight:800;min-height:44px}
         <p class="sec-intro" data-rv>Carruseles, piezas gráficas, webs e identidades. <span class="on-mouse">Pasa el cursor por cada pantalla.</span><span class="on-touch">Toca «Ver proyecto» para verlo en grande.</span></p>
       </div>
       <div class="gallery" id="gallery"></div>
+      <div class="cstrip-head"><h3>Más carruseles</h3><p><span class="on-mouse">Pasan solos. Haz clic para verlos completos.</span><span class="on-touch">Pasan solos. Toca para verlos completos.</span></p></div>
+      <div class="cstrip" id="cstrip"></div>
     </div>
   </section>
 
@@ -556,7 +573,7 @@ footer button{font-weight:800;min-height:44px}
         <div class="p-bar">
           <button class="p-btn" id="pToggle" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" id="pIco"><path d="M7 4l13 8-13 8z"/></svg></button>
           <div class="p-track" id="pTrack" role="slider" aria-label="Progreso del vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="p-ticks" id="pTicks"></div><div class="p-fill" id="pFill"></div><div class="p-head" id="pHead"></div></div>
-          <span class="p-time" id="pTime">00:00 / 00:30</span>
+          <span class="p-time" id="pTime">00:00 / 00:36</span>
           <button class="p-btn" id="pMute" aria-label="Silenciar" hidden><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8c1.5 1.2 1.5 6.8 0 8" stroke="#fff" stroke-width="2" fill="none"/></svg></button>
           <button class="p-btn" id="pFs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
         </div>
@@ -566,6 +583,7 @@ footer button{font-weight:800;min-height:44px}
       </div>
       <div class="vw-head"><h3>Vídeos completos</h3><p><span class="on-mouse">Pasa el cursor para ver una vista previa. Haz clic para verlo entero con sonido.</span><span class="on-touch">Desliza para ver más y toca un vídeo para verlo entero con sonido.</span></p></div>
       <article class="vfeat" id="vfeat" data-cursor="Ver"><div class="vwide"><video muted loop playsinline preload="none" poster="assets/work/corto.jpg" src="assets/work/corto.mp4"></video><span class="pl"></span></div><div><small>Video editing · Diseño sonoro <span class="new-tag">Nuevo</span></small><b>Corto gastronómico</b><em>Cine de producto en 4K</em><p>Montaje cinematográfico para un restaurante: ritmo pausado, planos de detalle y un diseño sonoro que hace que casi puedas saborearlo.</p></div></article>
+      <article class="vfeat rev" id="vfeat2" data-cursor="Ver"><div class="vwide"><video muted loop playsinline preload="none" poster="assets/work/missu.jpg" src="assets/work/missu.mp4"></video><span class="pl"></span></div><div><small>Animación · Storytelling <span class="new-tag">Nuevo</span></small><b>Miss Universo, versión animada</b><em>Corto animado con humor venezolano</em><p>Una historia contada en clave de caricatura: el Top 5, el chat del grupo, el sobre dorado y el sueño de la corona número ocho.</p></div></article>
       <div class="vwall" id="vwall"></div>
     </div>
   </section>
@@ -611,11 +629,23 @@ const CONFIG = {
 };
 const PROJECTS = [
   {cls:'p1',c:'#e3a72f',ar:'4/5',m:'formula',tall:1,real:1,nuevo:1,cat:'Carrusel en vídeo · Redes sociales',n:'La fórmula de un gran reel',s:'Carrusel de 7 diapositivas en vídeo',y:'2026',d:'Contenido educativo para Instagram: ganchos, ritmo y subtítulos que explican qué hace que un reel funcione, diapositiva a diapositiva.'},
-  {cls:'p2',c:'#8a5cff',ar:'4/5',m:'eden',tall:1,real:1,cat:'Graphic design · Redes sociales',n:'Eden Harbour',s:'Carrusel “How June went”',y:'2026',d:'Resumen mensual para Eden Harbour Real Estate: los resultados de junio contados en siete diapositivas para Instagram.'},
+  {cls:'p2',c:'#8a5cff',ar:'4/5',m:'slides',sl:'lux',tall:1,real:1,nuevo:1,cat:'Graphic design · Redes sociales',n:'Eden Harbour',s:'Seen Around Dubai Harbour, Luxury Cars',y:'2026',d:'Carrusel editorial de siete diapositivas con los coches de lujo vistos en Dubai Harbour, con la estética premium de la marca.'},
   {cls:'p3',c:'#f3ead6',ar:'16/10',m:'web',cat:'Web design',n:'Beauty Medical',s:'Rediseño web premium',y:'2026',d:'Rediseño de una web de aparatología médico-estética, empezando por fichas de producto con más claridad y presencia.'},
-  {cls:'p4',c:'#e4572e',ar:'4/3',m:'danar',cat:'Branding · Redes sociales',n:'Danar Soluciones',s:'Identidad y contenido',y:'2025',d:'Aplicación de marca y contenido para redes de una agencia de trámites migratorios.'},
+  {cls:'p4',c:'#e4572e',ar:'4/5',m:'slides',sl:'danar',tall:1,real:1,cat:'Branding · Redes sociales',n:'Danar Soluciones',s:'Carrusel panorámico',y:'2025',d:'Carrusel continuo de tres diapositivas para una agencia de trámites migratorios: un solo diseño que se descubre al deslizar.'},
   {cls:'p5',c:'#e3a72f',ar:'16/11',m:'visionex',cat:'Redes sociales',n:'Visionex Consulting',s:'Contenido para Instagram',y:'2025',d:'Posts y piezas de evento para una consultora de reparación de crédito, con mensajes claros y llamadas a la acción.'},
   {cls:'p6',c:'#e3a72f',ar:'4/5',m:'nexiun',tall:1,real:1,cat:'Graphic design · Publicidad',n:'Nexiun',s:'Post estático',y:'2025',d:'Pieza para la app Nexiun: mensaje directo, energía y el producto en primer plano.'}
+];
+const SLIDES = {
+  eden:{n:7,cap:'Eden Harbour · How June went'},
+  lux:{n:7,cap:'Eden Harbour · Seen Around Dubai Harbour'},
+  gastro:{n:4,cap:'Carrusel gastronómico'},
+  tiempo:{n:6,cap:'El tiempo no es lineal'},
+  danar:{n:3,cap:'Danar Soluciones · Carrusel'}
+};
+const STRIP = [
+  {k:'eden',n:'Eden Harbour',s:'Carrusel “How June went”',cat:'Real estate · Instagram',y:'2026'},
+  {k:'gastro',n:'Carrusel gastronómico',s:'Collage editorial de platos',cat:'Restauración · Instagram',y:'2026',nuevo:1},
+  {k:'tiempo',n:'El tiempo no es lineal',s:'Divulgación en 6 diapositivas',cat:'Contenido educativo',y:'2025',nuevo:1}
 ];
 const VIDEOS = [
   {id:'barbossa',n:'Barbossa',s:'Noche Felina',cat:'Ocio nocturno · Reel',y:'2026',nuevo:1},
@@ -643,11 +673,13 @@ if (!hasGSAP) { document.body.classList.remove('loading'); $('#loader').remove()
 
 /* ---------- fill content ---------- */
 const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
+const slidesHTML=(k,tag=true)=>`<div class="shot ed" data-n="${SLIDES[k].n}">${tag?'<span class="real-tag">Proyecto real</span>':''}<div class="ed-track">${Array.from({length:SLIDES[k].n},(_,i)=>`<img src="assets/work/${k}_${i+1}.webp" alt="Diapositiva ${i+1}">`).join('')}</div><div class="ed-dots">${'<i></i>'.repeat(SLIDES[k].n)}</div></div>`;
 const MOCK = {
   web:()=>`<div class="shot mw"><div class="mw-nav"><b>BEAUTY MEDICAL</b><i></i><i></i><i></i><span></span></div><div class="mw-hero"><div><h4>Tecnología que se nota.</h4><p></p><p class="s"></p><div class="mw-btns"><span></span><span class="o"></span></div></div><div class="mw-dev"><div class="mw-scr"></div><div class="mw-hand"></div></div></div><div class="mw-row"><span></span><span></span><span></span></div></div>`,
   vid:()=>`<div class="shot mv"><div class="mv-seg"><span></span><span></span><span></span></div><div class="mplay"></div><div class="mv-bt"><div class="btl" style="--b:#ff3b6b"><i></i></div><div class="btl big" style="--b:#d4ff3f"><i></i></div><div class="btl" style="--b:#3ad1ff"><i></i></div></div><div class="mv-cap">Crea tu <em>propio</em> esmalte</div></div>`,
   car:()=>{const c=b=>`<div class="mc-c"><small>RENTAL PERFORMANCE</small><b>Residencia</b><div class="bars">${b.map(h=>`<span style="height:${h}%"></span>`).join('')}</div></div>`;return `<div class="shot mc">${c([40,62,55,80])}${c([52,70,64,92])}${c([35,48,72,60])}</div>`},
   reels:()=>`<div class="shot mr"><div class="ph"><b>Esto</b></div><div class="ph"><b>lo <em>cambia</em></b></div><div class="ph"><b>todo</b></div></div>`,
+  slides:(p)=>slidesHTML(p.sl),
   formula:()=>`<div class="shot fm"><span class="real-tag">Nuevo · Proyecto real</span>${[1,2,3,4,5,6,7].map(i=>`<video muted playsinline preload="${i<3?'auto':'none'}" ${i===1?'poster="assets/work/formula.jpg"':''} src="assets/work/formula_${i}.mp4"></video>`).join('')}<div class="ed-dots">${'<i></i>'.repeat(7)}</div></div>`,
   eden:()=>`<div class="shot ed"><span class="real-tag">Proyecto real</span><div class="ed-track">${[1,2,3,4,5,6,7].map(i=>`<img src="assets/work/eden_${i}.webp" alt="Diapositiva ${i} del carrusel">`).join('')}</div><div class="ed-dots">${'<i></i>'.repeat(7)}</div></div>`,
   nexiun:()=>`<div class="shot nx"><span class="real-tag">Proyecto real</span><img src="assets/work/nexiun.webp" alt="Post estático para Nexiun" loading="lazy"></div>`,
@@ -659,10 +691,10 @@ const MOCK = {
 $('#gallery').innerHTML = PROJECTS.map(p=>`
   <article class="proj ${p.cls}" style="--c:${p.c}" data-cursor="Ver">
     <div class="dev ${p.tall?'tall':''}" style="--c:${p.c}">
-      <div class="screen" style="--ar:${p.ar}">${MOCK[p.m]()}</div>
+      <div class="screen" style="--ar:${p.ar}">${MOCK[p.m](p)}</div>
       <div class="panel"><span class="led"></span><span class="knob"></span><span class="grill"></span><span class="knob sm"></span></div>
     </div>
-    <div class="meta"><span class="cat">${p.cat}${p.nuevo?'<span class="new-tag">Nuevo</span>':''}</span><h3>${p.n}<em>${p.s}</em></h3><span class="yr">${p.y}</span><p>${p.d}</p>${p.real?`<button class="view" data-open="${p.m}">Ver proyecto ${arrow}</button>`:`<a href="#contact" class="view">Pedir más info ${arrow}</a>`}</div>
+    <div class="meta"><span class="cat">${p.cat}${p.nuevo?'<span class="new-tag">Nuevo</span>':''}</span><h3>${p.n}<em>${p.s}</em></h3><span class="yr">${p.y}</span><p>${p.d}</p>${p.real?`<button class="view" data-open="${p.sl||p.m}">Ver proyecto ${arrow}</button>`:`<a href="#contact" class="view">Pedir más info ${arrow}</a>`}</div>
   </article>`).join('');
 /* video carousel: plays slide after slide while on screen */
 document.querySelectorAll('.fm').forEach(fm=>{ const vs=[...fm.querySelectorAll('video')], dots=[...fm.querySelectorAll('.ed-dots i')]; let i=0, live=false;
@@ -670,15 +702,18 @@ document.querySelectorAll('.fm').forEach(fm=>{ const vs=[...fm.querySelectorAll(
   vs.forEach((v,k)=>v.addEventListener('ended',()=>{ i=(k+1)%vs.length; show(i); }));
   show(0);
   if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(en=>{ live=en.isIntersecting; live? vs[i].play().catch(()=>{}) : vs[i].pause(); }),{threshold:.35}).observe(fm); });
+/* more carousels strip */
+$('#cstrip').innerHTML = STRIP.map(c=>`<article class="ccard" data-open="${c.k}" data-cursor="Ver"><div class="cphone">${slidesHTML(c.k,false)}</div><div class="vm"><small><span>${c.cat}${c.nuevo?' <span class="new-tag">Nuevo</span>':''}</span><span>${c.y}</span></small><b>${c.n}</b><em>${c.s}</em></div></article>`).join('');
 /* carousel autoplay */
 document.querySelectorAll('.ed').forEach(ed=>{ const tr=ed.querySelector('.ed-track'), dots=[...ed.querySelectorAll('.ed-dots i')]; let i=0;
-  const go=n=>{ i=(n+7)%7; tr.style.transform=`translateX(${-i*100}%)`; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); };
+  const N=+(ed.dataset.n||7); const go=n=>{ i=(n+N)%N; tr.style.transform=`translateX(${-i*100}%)`; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); };
   go(0); setInterval(()=>{ if(!document.hidden) go(i+1); },2600); });
 /* video wall */
-const vf=$('#vfeat'), vfv=vf.querySelector('video');
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){ vf.addEventListener('pointerenter',()=>vfv.play().catch(()=>{})); vf.addEventListener('pointerleave',()=>vfv.pause()); }
-else if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ vfv.preload='auto'; vfv.play().catch(()=>{}); } else vfv.pause(); }),{threshold:.6}).observe(vf); }
-vf.addEventListener('click',()=>{ vfv.pause(); openLB(`<video src="assets/work/corto.mp4" poster="assets/work/corto.jpg" controls playsinline></video>`,'Corto gastronómico · Diseño sonoro'); });
+const FEAT={vfeat:['corto','Corto gastronómico · Diseño sonoro'],vfeat2:['missu','Miss Universo · Corto animado']};
+document.querySelectorAll('.vfeat').forEach(vf=>{ const vfv=vf.querySelector('video'), [src,cap]=FEAT[vf.id];
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){ vf.addEventListener('pointerenter',()=>vfv.play().catch(()=>{})); vf.addEventListener('pointerleave',()=>vfv.pause()); }
+  else if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ vfv.preload='auto'; vfv.play().catch(()=>{}); } else vfv.pause(); }),{threshold:.6}).observe(vf); }
+  vf.addEventListener('click',()=>{ vfv.pause(); openLB(`<video src="assets/work/${src}.mp4" poster="assets/work/${src}.jpg" controls playsinline></video>`,cap); }); });
 $('#vwall').innerHTML = VIDEOS.map(v=>`<article class="vcard" data-v="${v.id}" data-cursor="Ver"><div class="vphone"><video muted loop playsinline preload="none" poster="assets/work/${v.id}.jpg" src="assets/work/${v.id}.mp4"></video><span class="pl"></span></div><div class="vm"><small><span>${v.cat}${v.nuevo?' <span class="new-tag">Nuevo</span>':''}</span><span>${v.y}</span></small><b>${v.n}</b><em>${v.s}</em></div></article>`).join('');
 const fineP = matchMedia('(hover:hover) and (pointer:fine)').matches;
 document.querySelectorAll('.vcard').forEach(c=>{ const vid=c.querySelector('video');
@@ -691,10 +726,12 @@ const closeLB=()=>{ lb.classList.remove('open'); lbC.innerHTML=''; document.body
 $('#lbX').addEventListener('click',closeLB); lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); }); addEventListener('keydown',e=>{ if(e.key==='Escape' && lb.classList.contains('open')) closeLB(); });
 $('#vwall').addEventListener('click',e=>{ const c=e.target.closest('.vcard'); if(!c) return; const v=VIDEOS.find(x=>x.id===c.dataset.v); c.querySelector('video').pause();
   openLB(`<video src="assets/work/${v.id}.mp4" poster="assets/work/${v.id}.jpg" controls playsinline></video>`, v.n+' · '+v.s); });
-$('#gallery').addEventListener('click',e=>{ const b=e.target.closest('[data-open]'); if(!b) return;
+const openFromCard=e=>{ const b=e.target.closest('[data-open]'); if(!b) return;
   if(b.dataset.open==='formula'){ openLB([1,2,3,4,5,6,7].map(i=>`<video src="assets/work/formula_${i}.mp4" controls playsinline preload="metadata" style="max-height:calc(100svh - 110px);border-radius:14px;flex:none;max-width:86vw"></video>`).join(''),'La fórmula de un gran reel · 7 diapositivas'); return; }
+  if(SLIDES[b.dataset.open]){ const k=b.dataset.open; openLB(Array.from({length:SLIDES[k].n},(_,i)=>`<img src="assets/work/${k}_${i+1}.webp" alt="Diapositiva ${i+1}">`).join(''),SLIDES[k].cap); return; }
   if(b.dataset.open==='eden') openLB([1,2,3,4,5,6,7].map(i=>`<img src="assets/work/eden_${i}.webp" alt="Diapositiva ${i}">`).join(''),'Eden Harbour · How June went');
-  else openLB(`<img src="assets/work/nexiun.webp" alt="Post Nexiun">`,'Nexiun · Post estático'); });
+  else openLB(`<img src="assets/work/nexiun.webp" alt="Post Nexiun">`,'Nexiun · Post estático'); };
+$('#gallery').addEventListener('click',openFromCard); $('#cstrip').addEventListener('click',openFromCard);
 
 $('#socials').innerHTML = CONFIG.social.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>`).join('');
 $('#ctaMail').href = 'mailto:' + CONFIG.email; $('#mailTxt').textContent = CONFIG.email;
@@ -879,8 +916,8 @@ document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
 /* ---------- showreel player (real montage) ---------- */
 {
 const player=$('#player'), v=$('#reelV');
-const CH=[['Corto gastronómico',0],['Barbossa',6],['Primer cumpleaños',12],['Fiesta de sirenas',18],['Agudo Studio',24]];
-const R={dur:30,playing:false,userPaused:false};
+const CH=[['Corto gastronómico',0],['Miss Universo animado',6],['Barbossa',12],['Primer cumpleaños',18],['Fiesta de sirenas',24],['Agudo Studio',30]];
+const R={dur:36,playing:false,userPaused:false};
 const fmt=s=>{s=Math.max(0,s|0);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 $('#chapters').innerHTML=CH.map((c,i)=>`<button data-t="${c[1]}"><span>0${i+1}</span>${c[0]}</button>`).join('');
 $('#pTicks').innerHTML=CH.slice(1).map(c=>`<i style="left:${c[1]/R.dur*100}%"></i>`).join('');
