@@ -192,7 +192,7 @@ html.has-cursor .cur{display:block}
 /* work */
 .work{padding:16vh 0 30vh;color:var(--cream)}
 .gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;row-gap:14vh}
-.p1{grid-column:1/6}.p2{grid-column:7/12;margin-top:18vh}.p3{grid-column:1/9;margin-top:4vh}.p4{grid-column:9/13;margin-top:22vh}.p5{grid-column:2/8;margin-top:0vh}.p6{grid-column:8/13;margin-top:22vh}
+.p1{grid-column:1/6}.p2{grid-column:7/12;margin-top:18vh}.p3{grid-column:1/9;margin-top:4vh}.p4{grid-column:9/13;margin-top:22vh}.p5{grid-column:2/8;margin-top:0vh}.p6{grid-column:2/7;margin-top:4vh}
 .proj{perspective:1400px}
 .dev{--c:#ff6a2b;background:var(--c);border-radius:34px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.14),0 50px 70px -40px rgba(40,20,120,.55);transform-origin:50% 100%}
 .dev.tall{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 52px}
@@ -294,6 +294,7 @@ html.has-cursor .cur{display:block}
 .ed-dots i.on{background:#fff;width:18px;border-radius:4px}
 .real-tag{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(12,11,9,.75);color:var(--cream)}
 /* video wall */
+.vw-head.vw-only{margin-top:0}
 .vw-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:12vh 0 28px}
 .vw-head h3{font:400 clamp(40px,5vw,72px)/.9 var(--fd);margin:0;text-transform:uppercase}
 .vw-head p{margin:0;max-width:40ch;color:rgba(243,234,214,.8)}
@@ -473,14 +474,14 @@ footer button{font-weight:800;min-height:44px}
     <li><a href="#about">Sobre mí</a></li>
     <li><a href="#services">Servicios</a></li>
     <li><a href="#work">Proyectos</a></li>
-    <li><a href="#showreel">Showreel</a></li>
+    <li><a href="#showreel">Vídeos</a></li>
   </ul>
   <a href="#contact" class="nav-cta magnetic">Hablemos</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu">Menú</button>
 </nav>
 <div class="mmenu" id="mmenu">
   <button id="menuClose">Cerrar</button>
-  <a href="#about">Sobre mí</a><a href="#services">Servicios</a><a href="#work">Proyectos</a><a href="#showreel">Showreel</a><a href="#contact">Contacto</a>
+  <a href="#about">Sobre mí</a><a href="#services">Servicios</a><a href="#work">Proyectos</a><a href="#showreel">Vídeos</a><a href="#contact">Contacto</a>
 </div>
 <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
 
@@ -563,25 +564,10 @@ footer button{font-weight:800;min-height:44px}
   <section id="showreel" class="reel">
     <div class="wrap">
       <div class="grid12 sec-head">
-        <h2 class="sec-title rl"><span class="ln"><span>Showreel</span></span></h2>
-        <p class="sec-intro" data-rv>Edición, ritmo y motion graphics: una muestra de cómo cuento historias en movimiento.</p>
+        <h2 class="sec-title rl"><span class="ln"><span>Vídeos</span></span></h2>
+        <p class="sec-intro" data-rv>Edición, ritmo, motion graphics y animación: así cuento historias en movimiento.</p>
       </div>
-      <div class="player" id="player" data-cursor="Play">
-        <video id="reelV" src="assets/work/reel.mp4" poster="assets/work/reel.jpg" muted playsinline loop preload="metadata"></video>
-        <div class="p-top"><span class="rec"><i></i>REEL 2026</span><span id="pChap">01 · Corto gastronómico</span></div>
-        <button class="p-big magnetic" id="pBig" aria-label="Reproducir showreel"><span class="tri"></span></button>
-        <div class="p-bar">
-          <button class="p-btn" id="pToggle" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" id="pIco"><path d="M7 4l13 8-13 8z"/></svg></button>
-          <div class="p-track" id="pTrack" role="slider" aria-label="Progreso del vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="p-ticks" id="pTicks"></div><div class="p-fill" id="pFill"></div><div class="p-head" id="pHead"></div></div>
-          <span class="p-time" id="pTime">00:00 / 00:36</span>
-          <button class="p-btn" id="pMute" aria-label="Silenciar" hidden><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8c1.5 1.2 1.5 6.8 0 8" stroke="#fff" stroke-width="2" fill="none"/></svg></button>
-          <button class="p-btn" id="pFs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
-        </div>
-      </div>
-      <div class="reel-foot">
-        <div class="chapters" id="chapters"></div>
-      </div>
-      <div class="vw-head"><h3>Vídeos completos</h3><p><span class="on-mouse">Pasa el cursor para ver una vista previa. Haz clic para verlo entero con sonido.</span><span class="on-touch">Desliza para ver más y toca un vídeo para verlo entero con sonido.</span></p></div>
+      <div class="vw-head vw-only"><p><span class="on-mouse">Pasa el cursor para ver una vista previa. Haz clic para verlo entero con sonido.</span><span class="on-touch">Desliza para ver más y toca un vídeo para verlo entero con sonido.</span></p></div>
       <article class="vfeat" id="vfeat" data-cursor="Ver"><div class="vwide"><video muted loop playsinline preload="none" poster="assets/work/corto.jpg" src="assets/work/corto.mp4"></video><span class="pl"></span></div><div><small>Video editing · Diseño sonoro <span class="new-tag">Nuevo</span></small><b>Corto gastronómico</b><em>Cine de producto en 4K</em><p>Montaje cinematográfico para un restaurante: ritmo pausado, planos de detalle y un diseño sonoro que hace que casi puedas saborearlo.</p></div></article>
       <article class="vfeat rev" id="vfeat2" data-cursor="Ver"><div class="vwide"><video muted loop playsinline preload="none" poster="assets/work/missu.jpg" src="assets/work/missu.mp4"></video><span class="pl"></span></div><div><small>Animación · Storytelling <span class="new-tag">Nuevo</span></small><b>Miss Universo, versión animada</b><em>Corto animado con humor venezolano</em><p>Una historia contada en clave de caricatura: el Top 5, el chat del grupo, el sobre dorado y el sueño de la corona número ocho.</p></div></article>
       <div class="vwall" id="vwall"></div>
@@ -632,7 +618,6 @@ const PROJECTS = [
   {cls:'p2',c:'#8a5cff',ar:'4/5',m:'slides',sl:'lux',tall:1,real:1,nuevo:1,cat:'Graphic design · Redes sociales',n:'Eden Harbour',s:'Seen Around Dubai Harbour, Luxury Cars',y:'2026',d:'Carrusel editorial de siete diapositivas con los coches de lujo vistos en Dubai Harbour, con la estética premium de la marca.'},
   {cls:'p3',c:'#f3ead6',ar:'16/10',m:'web',cat:'Web design',n:'Beauty Medical',s:'Rediseño web premium',y:'2026',d:'Rediseño de una web de aparatología médico-estética, empezando por fichas de producto con más claridad y presencia.'},
   {cls:'p4',c:'#e4572e',ar:'4/5',m:'slides',sl:'danar',tall:1,real:1,cat:'Branding · Redes sociales',n:'Danar Soluciones',s:'Carrusel panorámico',y:'2025',d:'Carrusel continuo de tres diapositivas para una agencia de trámites migratorios: un solo diseño que se descubre al deslizar.'},
-  {cls:'p5',c:'#e3a72f',ar:'16/11',m:'visionex',cat:'Redes sociales',n:'Visionex Consulting',s:'Contenido para Instagram',y:'2025',d:'Posts y piezas de evento para una consultora de reparación de crédito, con mensajes claros y llamadas a la acción.'},
   {cls:'p6',c:'#e3a72f',ar:'4/5',m:'nexiun',tall:1,real:1,cat:'Graphic design · Publicidad',n:'Nexiun',s:'Post estático',y:'2025',d:'Pieza para la app Nexiun: mensaje directo, energía y el producto en primer plano.'}
 ];
 const SLIDES = {
@@ -839,7 +824,7 @@ $$('.proj').forEach(p=>{
 });
 
 // player entrance
-gsap.fromTo('#player',{scale:.82,borderRadius:60},{scale:1,borderRadius:26,ease:'none',scrollTrigger:{trigger:'#player',start:'top 98%',end:'top 22%',scrub:true}});
+if($('#player')) gsap.fromTo('#player',{scale:.82,borderRadius:60},{scale:1,borderRadius:26,ease:'none',scrollTrigger:{trigger:'#player',start:'top 98%',end:'top 22%',scrub:true}});
 
 
 /* ---------- Nohely companion: walks while you scroll, waves and talks ---------- */
@@ -914,7 +899,7 @@ document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
 }
 
 /* ---------- showreel player (real montage) ---------- */
-{
+if(document.getElementById('player')){
 const player=$('#player'), v=$('#reelV');
 const CH=[['Corto gastronómico',0],['Miss Universo animado',6],['Barbossa',12],['Primer cumpleaños',18],['Fiesta de sirenas',24],['Agudo Studio',30]];
 const R={dur:36,playing:false,userPaused:false};
