@@ -297,7 +297,21 @@ html.has-cursor .cur{display:block}
 .vw-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:12vh 0 28px}
 .vw-head h3{font:400 clamp(40px,5vw,72px)/.9 var(--fd);margin:0;text-transform:uppercase}
 .vw-head p{margin:0;max-width:40ch;color:rgba(243,234,214,.8)}
-.vwall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.vwall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px}
+.vfeat{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:40px;cursor:pointer}
+.vfeat .vwide{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #1d1a16,0 40px 70px -30px rgba(0,0,0,.85);transition:box-shadow .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.vfeat:hover .vwide{transform:translateY(-6px);box-shadow:0 0 0 3px var(--lime),0 50px 80px -30px rgba(227,167,47,.35)}
+.vfeat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vfeat .pl{position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.vfeat .pl::after{content:"";border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--ink);margin-left:4px}
+.vfeat small{display:block;font-weight:800;font-size:13px;color:var(--lime);margin-bottom:10px}
+.vfeat b{display:block;font:400 clamp(34px,3.6vw,56px)/.92 var(--fd);text-transform:uppercase}
+.vfeat em{display:block;font:italic 400 22px/1.2 var(--fs);color:rgba(243,234,214,.85);margin:8px 0 12px}
+.vfeat p{margin:0;color:rgba(243,234,214,.8);max-width:40ch}
+.new-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--lime);color:var(--ink);font:800 11px var(--fb);vertical-align:middle}
+.fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.fm video.on{opacity:1}
+@media(max-width:900px){.vfeat{grid-template-columns:minmax(0,1fr);gap:16px}}
 .vcard{cursor:pointer}
 .vphone{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #1d1a16,0 30px 50px -25px rgba(0,0,0,.8);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
 .vcard:hover .vphone{transform:translateY(-8px);box-shadow:0 0 0 3px var(--lime),0 40px 60px -25px rgba(227,167,47,.35)}
@@ -415,6 +429,7 @@ footer button{font-weight:800;min-height:44px}
   .chapters button{flex:none;scroll-snap-align:start}
   .vw-head{margin-top:8vh}
   .vcard{flex:0 0 58%}
+  .vfeat{margin-bottom:28px}
   .contact{padding-top:12vh}
   .big{font-size:clamp(48px,14.5vw,80px)}
   .c-row{margin-top:6vh}
@@ -536,7 +551,7 @@ footer button{font-weight:800;min-height:44px}
       </div>
       <div class="player" id="player" data-cursor="Play">
         <video id="reelV" src="assets/work/reel.mp4" poster="assets/work/reel.jpg" muted playsinline loop preload="metadata"></video>
-        <div class="p-top"><span class="rec"><i></i>REEL 2026</span><span id="pChap">01 · Agudo Studio</span></div>
+        <div class="p-top"><span class="rec"><i></i>REEL 2026</span><span id="pChap">01 · Corto gastronómico</span></div>
         <button class="p-big magnetic" id="pBig" aria-label="Reproducir showreel"><span class="tri"></span></button>
         <div class="p-bar">
           <button class="p-btn" id="pToggle" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" id="pIco"><path d="M7 4l13 8-13 8z"/></svg></button>
@@ -550,6 +565,7 @@ footer button{font-weight:800;min-height:44px}
         <div class="chapters" id="chapters"></div>
       </div>
       <div class="vw-head"><h3>Vídeos completos</h3><p><span class="on-mouse">Pasa el cursor para ver una vista previa. Haz clic para verlo entero con sonido.</span><span class="on-touch">Desliza para ver más y toca un vídeo para verlo entero con sonido.</span></p></div>
+      <article class="vfeat" id="vfeat" data-cursor="Ver"><div class="vwide"><video muted loop playsinline preload="none" poster="assets/work/corto.jpg" src="assets/work/corto.mp4"></video><span class="pl"></span></div><div><small>Video editing · Diseño sonoro <span class="new-tag">Nuevo</span></small><b>Corto gastronómico</b><em>Cine de producto en 4K</em><p>Montaje cinematográfico para un restaurante: ritmo pausado, planos de detalle y un diseño sonoro que hace que casi puedas saborearlo.</p></div></article>
       <div class="vwall" id="vwall"></div>
     </div>
   </section>
@@ -594,14 +610,17 @@ const CONFIG = {
   social: [['Instagram','https://www.instagram.com/nohelyengono/'],['WhatsApp','https://wa.me/34711236285']]
 };
 const PROJECTS = [
-  {cls:'p1',c:'#e3a72f',ar:'4/5',m:'eden',tall:1,real:1,cat:'Graphic design · Redes sociales',n:'Eden Harbour',s:'Carrusel “How June went”',y:'2026',d:'Resumen mensual para Eden Harbour Real Estate: los resultados de junio contados en siete diapositivas para Instagram.'},
-  {cls:'p2',c:'#8a5cff',ar:'4/5',m:'nexiun',tall:1,real:1,cat:'Graphic design · Publicidad',n:'Nexiun',s:'Post estático',y:'2025',d:'Pieza para la app Nexiun: mensaje directo, energía y el producto en primer plano.'},
+  {cls:'p1',c:'#e3a72f',ar:'4/5',m:'formula',tall:1,real:1,nuevo:1,cat:'Carrusel en vídeo · Redes sociales',n:'La fórmula de un gran reel',s:'Carrusel de 7 diapositivas en vídeo',y:'2026',d:'Contenido educativo para Instagram: ganchos, ritmo y subtítulos que explican qué hace que un reel funcione, diapositiva a diapositiva.'},
+  {cls:'p2',c:'#8a5cff',ar:'4/5',m:'eden',tall:1,real:1,cat:'Graphic design · Redes sociales',n:'Eden Harbour',s:'Carrusel “How June went”',y:'2026',d:'Resumen mensual para Eden Harbour Real Estate: los resultados de junio contados en siete diapositivas para Instagram.'},
   {cls:'p3',c:'#f3ead6',ar:'16/10',m:'web',cat:'Web design',n:'Beauty Medical',s:'Rediseño web premium',y:'2026',d:'Rediseño de una web de aparatología médico-estética, empezando por fichas de producto con más claridad y presencia.'},
   {cls:'p4',c:'#e4572e',ar:'4/3',m:'danar',cat:'Branding · Redes sociales',n:'Danar Soluciones',s:'Identidad y contenido',y:'2025',d:'Aplicación de marca y contenido para redes de una agencia de trámites migratorios.'},
   {cls:'p5',c:'#e3a72f',ar:'16/11',m:'visionex',cat:'Redes sociales',n:'Visionex Consulting',s:'Contenido para Instagram',y:'2025',d:'Posts y piezas de evento para una consultora de reparación de crédito, con mensajes claros y llamadas a la acción.'},
-  {cls:'p6',c:'#f3ead6',ar:'9/16',m:'vid',tall:1,cat:'Video editing',n:'Aureava',s:'Vídeo de producto',y:'2026',d:'Pieza corta explicada en español para presentar una máquina de esmaltes.'}
+  {cls:'p6',c:'#e3a72f',ar:'4/5',m:'nexiun',tall:1,real:1,cat:'Graphic design · Publicidad',n:'Nexiun',s:'Post estático',y:'2025',d:'Pieza para la app Nexiun: mensaje directo, energía y el producto en primer plano.'}
 ];
 const VIDEOS = [
+  {id:'barbossa',n:'Barbossa',s:'Noche Felina',cat:'Ocio nocturno · Reel',y:'2026',nuevo:1},
+  {id:'cumple',n:'Primer cumpleaños',s:'Vídeo de evento',cat:'Eventos',y:'2026',nuevo:1},
+  {id:'sirenas',n:'Fiesta de sirenas',s:'Cumpleaños temático',cat:'Eventos',y:'2026',nuevo:1},
   {id:'agudo',n:'Agudo Studio',s:'Un día conmigo en Dubái',cat:'Vlog · Reel',y:'2026'},
   {id:'clay',n:'Clay Estudio',s:'Decoración de evento',cat:'Vídeo de evento',y:'2026'},
   {id:'entrevista',n:'Entrevista inmobiliaria',s:'Reel con subtítulos',cat:'Video editing',y:'2026'},
@@ -629,7 +648,8 @@ const MOCK = {
   vid:()=>`<div class="shot mv"><div class="mv-seg"><span></span><span></span><span></span></div><div class="mplay"></div><div class="mv-bt"><div class="btl" style="--b:#ff3b6b"><i></i></div><div class="btl big" style="--b:#d4ff3f"><i></i></div><div class="btl" style="--b:#3ad1ff"><i></i></div></div><div class="mv-cap">Crea tu <em>propio</em> esmalte</div></div>`,
   car:()=>{const c=b=>`<div class="mc-c"><small>RENTAL PERFORMANCE</small><b>Residencia</b><div class="bars">${b.map(h=>`<span style="height:${h}%"></span>`).join('')}</div></div>`;return `<div class="shot mc">${c([40,62,55,80])}${c([52,70,64,92])}${c([35,48,72,60])}</div>`},
   reels:()=>`<div class="shot mr"><div class="ph"><b>Esto</b></div><div class="ph"><b>lo <em>cambia</em></b></div><div class="ph"><b>todo</b></div></div>`,
-  eden:()=>`<div class="shot ed"><span class="real-tag">Proyecto real</span><div class="ed-track">${[1,2,3,4,5,6,7].map(i=>`<img src="assets/work/eden_${i}.webp" alt="Diapositiva ${i} del carrusel" loading="lazy">`).join('')}</div><div class="ed-dots">${'<i></i>'.repeat(7)}</div></div>`,
+  formula:()=>`<div class="shot fm"><span class="real-tag">Nuevo · Proyecto real</span>${[1,2,3,4,5,6,7].map(i=>`<video muted playsinline preload="${i<3?'auto':'none'}" ${i===1?'poster="assets/work/formula.jpg"':''} src="assets/work/formula_${i}.mp4"></video>`).join('')}<div class="ed-dots">${'<i></i>'.repeat(7)}</div></div>`,
+  eden:()=>`<div class="shot ed"><span class="real-tag">Proyecto real</span><div class="ed-track">${[1,2,3,4,5,6,7].map(i=>`<img src="assets/work/eden_${i}.webp" alt="Diapositiva ${i} del carrusel">`).join('')}</div><div class="ed-dots">${'<i></i>'.repeat(7)}</div></div>`,
   nexiun:()=>`<div class="shot nx"><span class="real-tag">Proyecto real</span><img src="assets/work/nexiun.webp" alt="Post estático para Nexiun" loading="lazy"></div>`,
   danar:()=>`<div class="shot md"><div class="md-ph"><div class="md-top"><span class="md-av">DS</span><span></span></div><div class="md-grid">${'<i></i>'.repeat(9)}</div></div><div class="md-t"><div>DS</div><div>✈</div><div>TRÁMITES</div></div></div>`,
   visionex:()=>`<div class="shot mx"><div class="mx-c"><small>VISIONEX CONSULTING</small><b>Reparación de crédito</b><i></i><i style="width:60%"></i></div><div class="mx-c"><small>EVENTO GRATUITO</small><b>Despierta tu crédito</b><i></i><i style="width:50%"></i></div></div>`,
@@ -642,14 +662,24 @@ $('#gallery').innerHTML = PROJECTS.map(p=>`
       <div class="screen" style="--ar:${p.ar}">${MOCK[p.m]()}</div>
       <div class="panel"><span class="led"></span><span class="knob"></span><span class="grill"></span><span class="knob sm"></span></div>
     </div>
-    <div class="meta"><span class="cat">${p.cat}</span><h3>${p.n}<em>${p.s}</em></h3><span class="yr">${p.y}</span><p>${p.d}</p>${p.real?`<button class="view" data-open="${p.m}">Ver proyecto ${arrow}</button>`:`<a href="#contact" class="view">Pedir más info ${arrow}</a>`}</div>
+    <div class="meta"><span class="cat">${p.cat}${p.nuevo?'<span class="new-tag">Nuevo</span>':''}</span><h3>${p.n}<em>${p.s}</em></h3><span class="yr">${p.y}</span><p>${p.d}</p>${p.real?`<button class="view" data-open="${p.m}">Ver proyecto ${arrow}</button>`:`<a href="#contact" class="view">Pedir más info ${arrow}</a>`}</div>
   </article>`).join('');
+/* video carousel: plays slide after slide while on screen */
+document.querySelectorAll('.fm').forEach(fm=>{ const vs=[...fm.querySelectorAll('video')], dots=[...fm.querySelectorAll('.ed-dots i')]; let i=0, live=false;
+  const show=n=>{ vs.forEach((v,k)=>{ v.classList.toggle('on',k===n); if(k!==n){ v.pause(); } }); dots.forEach((d,k)=>d.classList.toggle('on',k===n)); const v=vs[n]; v.preload='auto'; if(vs[n+1]) vs[n+1].preload='auto'; v.currentTime=0; if(live) v.play().catch(()=>{}); };
+  vs.forEach((v,k)=>v.addEventListener('ended',()=>{ i=(k+1)%vs.length; show(i); }));
+  show(0);
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(en=>{ live=en.isIntersecting; live? vs[i].play().catch(()=>{}) : vs[i].pause(); }),{threshold:.35}).observe(fm); });
 /* carousel autoplay */
 document.querySelectorAll('.ed').forEach(ed=>{ const tr=ed.querySelector('.ed-track'), dots=[...ed.querySelectorAll('.ed-dots i')]; let i=0;
   const go=n=>{ i=(n+7)%7; tr.style.transform=`translateX(${-i*100}%)`; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); };
   go(0); setInterval(()=>{ if(!document.hidden) go(i+1); },2600); });
 /* video wall */
-$('#vwall').innerHTML = VIDEOS.map(v=>`<article class="vcard" data-v="${v.id}" data-cursor="Ver"><div class="vphone"><video muted loop playsinline preload="none" poster="assets/work/${v.id}.jpg" src="assets/work/${v.id}.mp4"></video><span class="pl"></span></div><div class="vm"><small><span>${v.cat}</span><span>${v.y}</span></small><b>${v.n}</b><em>${v.s}</em></div></article>`).join('');
+const vf=$('#vfeat'), vfv=vf.querySelector('video');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){ vf.addEventListener('pointerenter',()=>vfv.play().catch(()=>{})); vf.addEventListener('pointerleave',()=>vfv.pause()); }
+else if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ vfv.preload='auto'; vfv.play().catch(()=>{}); } else vfv.pause(); }),{threshold:.6}).observe(vf); }
+vf.addEventListener('click',()=>{ vfv.pause(); openLB(`<video src="assets/work/corto.mp4" poster="assets/work/corto.jpg" controls playsinline></video>`,'Corto gastronómico · Diseño sonoro'); });
+$('#vwall').innerHTML = VIDEOS.map(v=>`<article class="vcard" data-v="${v.id}" data-cursor="Ver"><div class="vphone"><video muted loop playsinline preload="none" poster="assets/work/${v.id}.jpg" src="assets/work/${v.id}.mp4"></video><span class="pl"></span></div><div class="vm"><small><span>${v.cat}${v.nuevo?' <span class="new-tag">Nuevo</span>':''}</span><span>${v.y}</span></small><b>${v.n}</b><em>${v.s}</em></div></article>`).join('');
 const fineP = matchMedia('(hover:hover) and (pointer:fine)').matches;
 document.querySelectorAll('.vcard').forEach(c=>{ const vid=c.querySelector('video');
   if(fineP){ c.addEventListener('pointerenter',()=>{ vid.play().catch(()=>{}); }); c.addEventListener('pointerleave',()=>{ vid.pause(); }); } });
@@ -662,6 +692,7 @@ $('#lbX').addEventListener('click',closeLB); lb.addEventListener('click',e=>{ if
 $('#vwall').addEventListener('click',e=>{ const c=e.target.closest('.vcard'); if(!c) return; const v=VIDEOS.find(x=>x.id===c.dataset.v); c.querySelector('video').pause();
   openLB(`<video src="assets/work/${v.id}.mp4" poster="assets/work/${v.id}.jpg" controls playsinline></video>`, v.n+' · '+v.s); });
 $('#gallery').addEventListener('click',e=>{ const b=e.target.closest('[data-open]'); if(!b) return;
+  if(b.dataset.open==='formula'){ openLB([1,2,3,4,5,6,7].map(i=>`<video src="assets/work/formula_${i}.mp4" controls playsinline preload="metadata" style="max-height:calc(100svh - 110px);border-radius:14px;flex:none;max-width:86vw"></video>`).join(''),'La fórmula de un gran reel · 7 diapositivas'); return; }
   if(b.dataset.open==='eden') openLB([1,2,3,4,5,6,7].map(i=>`<img src="assets/work/eden_${i}.webp" alt="Diapositiva ${i}">`).join(''),'Eden Harbour · How June went');
   else openLB(`<img src="assets/work/nexiun.webp" alt="Post Nexiun">`,'Nexiun · Post estático'); });
 
@@ -848,7 +879,7 @@ document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
 /* ---------- showreel player (real montage) ---------- */
 {
 const player=$('#player'), v=$('#reelV');
-const CH=[['Agudo Studio',0],['Clay Estudio',6],['Invertir en Dubái',12],['Entrevista',18],['Magnaads',24]];
+const CH=[['Corto gastronómico',0],['Barbossa',6],['Primer cumpleaños',12],['Fiesta de sirenas',18],['Agudo Studio',24]];
 const R={dur:30,playing:false,userPaused:false};
 const fmt=s=>{s=Math.max(0,s|0);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 $('#chapters').innerHTML=CH.map((c,i)=>`<button data-t="${c[1]}"><span>0${i+1}</span>${c[0]}</button>`).join('');
