@@ -192,7 +192,7 @@ html.has-cursor .cur{display:block}
 /* work */
 .work{padding:16vh 0 30vh;color:var(--cream)}
 .gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;row-gap:14vh}
-.p1{grid-column:1/6}.p2{grid-column:7/12;margin-top:18vh}.p3{grid-column:1/9;margin-top:4vh}.p4{grid-column:9/13;margin-top:22vh}.p5{grid-column:2/8;margin-top:0vh}.p6{grid-column:2/7;margin-top:4vh}
+.p1{grid-column:1/6}.p2{grid-column:7/12;margin-top:18vh}.p3{grid-column:1/9;margin-top:4vh}.p4{grid-column:9/13;margin-top:22vh}.p5{grid-column:1/8;margin-top:6vh}.p6{grid-column:9/13;margin-top:14vh}
 .proj{perspective:1400px}
 .dev{--c:#ff6a2b;background:var(--c);border-radius:34px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.14),0 50px 70px -40px rgba(40,20,120,.55);transform-origin:50% 100%}
 .dev.tall{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 52px}
@@ -288,6 +288,10 @@ html.has-cursor .cur{display:block}
 
 /* real work media */
 .ed .ed-track{display:flex;height:100%;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.xv{background:radial-gradient(120% 90% at 50% 0%,#2b4fb8 0%,#0d1a4a 55%,#060b24 100%);display:flex;align-items:center;justify-content:center;gap:4%;padding:5% 6%}
+.xv-ph{height:88%;aspect-ratio:1/2;border-radius:14px;overflow:hidden;border:3px solid #0b0b10;box-shadow:0 14px 30px rgba(0,0,0,.45);flex:none}
+.xv-ph:nth-of-type(2){height:96%;transform:translateY(-2%)}
+.xv-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ed img,.nx img{width:100%;height:100%;object-fit:cover;flex:none;display:block}
 .ed-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:2}
 .ed-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .3s,width .3s}
@@ -616,7 +620,8 @@ const CONFIG = {
 const PROJECTS = [
   {cls:'p1',c:'#e3a72f',ar:'4/5',m:'formula',tall:1,real:1,nuevo:1,cat:'Carrusel en vídeo · Redes sociales',n:'La fórmula de un gran reel',s:'Carrusel de 7 diapositivas en vídeo',y:'2026',d:'Contenido educativo para Instagram: ganchos, ritmo y subtítulos que explican qué hace que un reel funcione, diapositiva a diapositiva.'},
   {cls:'p2',c:'#8a5cff',ar:'4/5',m:'slides',sl:'lux',tall:1,real:1,nuevo:1,cat:'Graphic design · Redes sociales',n:'Eden Harbour',s:'Seen Around Dubai Harbour, Luxury Cars',y:'2026',d:'Carrusel editorial de siete diapositivas con los coches de lujo vistos en Dubai Harbour, con la estética premium de la marca.'},
-  {cls:'p3',c:'#f3ead6',ar:'16/10',m:'web',cat:'Web design',n:'Beauty Medical',s:'Rediseño web premium',y:'2026',d:'Rediseño de una web de aparatología médico-estética, empezando por fichas de producto con más claridad y presencia.'},
+  {cls:'p3',c:'#f3ead6',ar:'16/10',m:'xv',real:1,nuevo:1,url:'https://nohesitaengono-dot.github.io/xvjosbelys/',cta:'Ver invitación',cat:'Web design · Invitación digital',n:'XV de Josbelys',s:'Invitación web interactiva',y:'2026',d:'Invitación digital para unos quince años: sobre con sello que se abre, raspa para revelar la fecha, cuenta regresiva, música, ubicación y dress code, todo inspirado en La noche estrellada.'},
+  {cls:'p5',c:'#f3ead6',ar:'16/10',m:'web',cat:'Web design',n:'Beauty Medical',s:'Rediseño web premium',y:'2026',d:'Rediseño de una web de aparatología médico-estética, empezando por fichas de producto con más claridad y presencia.'},
   {cls:'p4',c:'#e4572e',ar:'4/5',m:'slides',sl:'danar',tall:1,real:1,cat:'Branding · Redes sociales',n:'Danar Soluciones',s:'Carrusel panorámico',y:'2025',d:'Carrusel continuo de tres diapositivas para una agencia de trámites migratorios: un solo diseño que se descubre al deslizar.'},
   {cls:'p6',c:'#e3a72f',ar:'4/5',m:'nexiun',tall:1,real:1,cat:'Graphic design · Publicidad',n:'Nexiun',s:'Post estático',y:'2025',d:'Pieza para la app Nexiun: mensaje directo, energía y el producto en primer plano.'}
 ];
@@ -667,6 +672,7 @@ const MOCK = {
   slides:(p)=>slidesHTML(p.sl),
   formula:()=>`<div class="shot fm"><span class="real-tag">Nuevo · Proyecto real</span>${[1,2,3,4,5,6,7].map(i=>`<video muted playsinline preload="${i<3?'auto':'none'}" ${i===1?'poster="assets/work/formula.jpg"':''} src="assets/work/formula_${i}.mp4"></video>`).join('')}<div class="ed-dots">${'<i></i>'.repeat(7)}</div></div>`,
   eden:()=>`<div class="shot ed"><span class="real-tag">Proyecto real</span><div class="ed-track">${[1,2,3,4,5,6,7].map(i=>`<img src="assets/work/eden_${i}.webp" alt="Diapositiva ${i} del carrusel">`).join('')}</div><div class="ed-dots">${'<i></i>'.repeat(7)}</div></div>`,
+  xv:()=>`<div class="shot xv"><span class="real-tag">Nuevo · Web en vivo</span>${[1,2,3].map(i=>`<div class="xv-ph"><img src="assets/work/xv_${i}.webp" alt="Pantalla ${i} de la invitación"></div>`).join('')}</div>`,
   nexiun:()=>`<div class="shot nx"><span class="real-tag">Proyecto real</span><img src="assets/work/nexiun.webp" alt="Post estático para Nexiun" loading="lazy"></div>`,
   danar:()=>`<div class="shot md"><div class="md-ph"><div class="md-top"><span class="md-av">DS</span><span></span></div><div class="md-grid">${'<i></i>'.repeat(9)}</div></div><div class="md-t"><div>DS</div><div>✈</div><div>TRÁMITES</div></div></div>`,
   visionex:()=>`<div class="shot mx"><div class="mx-c"><small>VISIONEX CONSULTING</small><b>Reparación de crédito</b><i></i><i style="width:60%"></i></div><div class="mx-c"><small>EVENTO GRATUITO</small><b>Despierta tu crédito</b><i></i><i style="width:50%"></i></div></div>`,
@@ -679,7 +685,7 @@ $('#gallery').innerHTML = PROJECTS.map(p=>`
       <div class="screen" style="--ar:${p.ar}">${MOCK[p.m](p)}</div>
       <div class="panel"><span class="led"></span><span class="knob"></span><span class="grill"></span><span class="knob sm"></span></div>
     </div>
-    <div class="meta"><span class="cat">${p.cat}${p.nuevo?'<span class="new-tag">Nuevo</span>':''}</span><h3>${p.n}<em>${p.s}</em></h3><span class="yr">${p.y}</span><p>${p.d}</p>${p.real?`<button class="view" data-open="${p.sl||p.m}">Ver proyecto ${arrow}</button>`:`<a href="#contact" class="view">Pedir más info ${arrow}</a>`}</div>
+    <div class="meta"><span class="cat">${p.cat}${p.nuevo?'<span class="new-tag">Nuevo</span>':''}</span><h3>${p.n}<em>${p.s}</em></h3><span class="yr">${p.y}</span><p>${p.d}</p>${p.url?`<a class="view" href="${p.url}" target="_blank" rel="noopener">${p.cta} ${arrow}</a>`:p.real?`<button class="view" data-open="${p.sl||p.m}">Ver proyecto ${arrow}</button>`:`<a href="#contact" class="view">Pedir más info ${arrow}</a>`}</div>
   </article>`).join('');
 /* video carousel: plays slide after slide while on screen */
 document.querySelectorAll('.fm').forEach(fm=>{ const vs=[...fm.querySelectorAll('video')], dots=[...fm.querySelectorAll('.ed-dots i')]; let i=0, live=false;
